@@ -16,30 +16,30 @@ export const GGMILogo: React.FC<LogoProps> = ({
   className = '' 
 }) => {
   const sizeMap = {
-    sm: 'w-10 h-10',
-    md: 'w-14 h-14',
-    lg: 'w-20 h-20',
-    xl: 'w-28 h-28'
+    sm: 'w-14 h-14',
+    md: 'w-16 h-16 sm:w-20 sm:h-20',
+    lg: 'w-24 h-24 sm:w-28 sm:h-28',
+    xl: 'w-32 h-32 sm:w-36 sm:h-36'
   };
 
   const textMap = {
-    sm: { title: 'text-base', sub: 'text-[9px]', verse: 'text-[8px]' },
-    md: { title: 'text-xl', sub: 'text-[10px]', verse: 'text-[9px]' },
-    lg: { title: 'text-2xl', sub: 'text-xs', verse: 'text-[10px]' },
-    xl: { title: 'text-3xl', sub: 'text-sm', verse: 'text-xs' }
+    sm: { title: 'text-lg', sub: 'text-[10px]', verse: 'text-[9px]' },
+    md: { title: 'text-2xl', sub: 'text-[11px]', verse: 'text-[10px]' },
+    lg: { title: 'text-3xl', sub: 'text-xs', verse: 'text-[11px]' },
+    xl: { title: 'text-4xl', sub: 'text-sm', verse: 'text-xs' }
   };
 
   const isLight = variant === 'light';
 
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
+    <div className={`flex items-center gap-3.5 select-none ${className}`}>
       {/* Official Emblem Icon */}
       <div className={`relative flex items-center justify-center shrink-0 ${sizeMap[size]}`}>
         {useImageAsset ? (
           <img 
             src="https://i.ibb.co/r2R453WW/Picture1.png" 
             alt="GGMI Official Logo - Global Gospel Missions Initiative"
-            className="w-full h-full object-contain rounded-xl bg-white p-0.5 border border-stone-200/60 shadow-xs"
+            className="w-full h-full object-contain rounded-xl bg-white border border-stone-200/60 shadow-xs"
             referrerPolicy="no-referrer"
           />
         ) : (

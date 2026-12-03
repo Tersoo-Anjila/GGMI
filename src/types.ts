@@ -99,7 +99,10 @@ export interface NewsItem {
   content: string;
   date: string;
   isTicker: boolean;
-  category: 'Outreach' | 'Conference' | 'General' | 'Urgent Prayer';
+  category: 'Outreach' | 'Conference' | 'General' | 'Urgent Prayer' | 'Advert';
+  theme?: string;
+  eventDate?: string;
+  venue?: string;
   imageUrl?: string;
   tivTitle?: string;
   tivSnippet?: string;

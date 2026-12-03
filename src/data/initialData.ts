@@ -252,16 +252,31 @@ export const initialAppData: AppStateData = {
 
   newsItems: [
     {
+      id: "news-conf-2026",
+      title: "GGMI Conference 2026",
+      snippet: "Theme: For me to live is Christ | Date: Wed 30th Dec, 2026 – Sun 3rd Jan, 2027 | Venue: Mont St Gabriel's Secondary School, Makurdi",
+      content: "GGMI Conference 2026\n\nTheme: For me to live is Christ (Philippians 1:21)\nDate: Wed 30th Dec, 2026 – Sun 3rd Jan, 2027\nVenue: Mont St Gabriel's Secondary School, Makurdi\n\nJoin mission-minded believers, ministers, and partners from across Nigeria and the diaspora for five glorious days of the Word, intensive prayer, missions mobilization, and spiritual renewal. Study classes will be held in both English and Tiv. Click 'Register for Conference' to reserve your seat and accommodation.",
+      date: "2026-12-30",
+      isTicker: true,
+      category: "Advert",
+      theme: "For me to live is Christ",
+      eventDate: "Wed 30th Dec, 2026 – Sun 3rd Jan, 2027",
+      venue: "Mont St Gabriel's Secondary School, Makurdi",
+      tivTitle: "M-ziam u GGMI Conference 2026",
+      tivSnippet: "Itinekwagh: Er mo m lu uma ka Kristu | Ayange: Wed 30th Dec, 2026 – Sun 3rd Jan, 2027 | Ijiir: Mont St Gabriel's Secondary School, Makurdi",
+      tivContent: "M-ziam u GGMI Conference 2026\n\nItinekwagh: Er mo m lu uma ka Kristu\nAyange: Wed 30th Dec, 2026 – Sun 3rd Jan, 2027\nIjiir: Mont St Gabriel's Secondary School, Makurdi\n\nVa kohol a uder mba jighjigh cii sha ci u loho u dedoo, msen, man tom u mission."
+    },
+    {
       id: "news-1",
       title: "Registration Now Open for GGMI Annual Global Gospel Conference 2026!",
       snippet: "Join thousands of mission-minded believers from across Benue, Nigeria, and diaspora for intensive word, prayer, and field commissioning.",
-      content: "The Global Gospel Missions Initiative (GGMI) warmly invites all believers, church leaders, and mission enthusiasts to our Annual Global Conference themed 'Harvest Frontiers'. Accommodation, study classes in English and Tiv, and feeding will be provided.",
+      content: "The Global Gospel Missions Initiative (GGMI) warmly invites all believers, church leaders, and mission enthusiasts to our Annual Global Conference themed 'For me to live is Christ' at Mont St Gabriel's Secondary School, Makurdi (Wed 30th Dec, 2026 – Sun 3rd Jan, 2027). Accommodation, study classes in English and Tiv, and feeding will be provided.",
       date: "2026-08-01",
       isTicker: true,
       category: "Conference",
       tivTitle: "I Bugh M-nger u Za M-ziam u GGMI Annual Global Gospel Conference 2026!",
       tivSnippet: "Za ta kpaa a uder mba jighjigh mba he Benue, Naigeria man tar cii sha ci u loho u dedoo, msen, man m-kande tom u mission.",
-      tivContent: "Global Gospel Missions Initiative (GGMI) ngu zizioron uder mba jighjigh cii man mba hemban sha ci u Za M-ziam u tar cii u inyom ne u i yer er 'Harvest Frontiers'. Ijiir i m-yamen, iyou-henen sha Zwa Ngeren (English) man Zwa Tiv, man kwaghyan a lu ha or cii."
+      tivContent: "Global Gospel Missions Initiative (GGMI) ngu zizioron uder mba jighjigh cii man mba hemban sha ci u Za M-ziam u tar cii u inyom ne u i yer er 'For me to live is Christ'. Ijiir i m-yamen, iyou-henen sha Zwa Ngeren (English) man Zwa Tiv, man kwaghyan a lu ha or cii."
     },
     {
       id: "news-2",

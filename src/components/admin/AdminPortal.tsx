@@ -1677,6 +1677,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
                             onChange={(e) => setEditingNews({ ...editingNews, category: e.target.value as any })}
                             className="w-full bg-white border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D]"
                           >
+                            <option value="Advert">Hero Advert / Spotlight</option>
                             <option value="Outreach">Outreach</option>
                             <option value="Conference">Conference</option>
                             <option value="General">General News</option>
@@ -1694,6 +1695,32 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
                           <span className="font-bold text-[#2D2D2D]">Display on Top Announcement Ticker</span>
                         </label>
                       </div>
+
+                      {(editingNews?.category === 'Advert' || editingNews?.category === 'Conference') && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          <input
+                            type="text"
+                            placeholder="Theme (e.g. For me to live is Christ)"
+                            value={editingNews?.theme || ''}
+                            onChange={(e) => setEditingNews({ ...editingNews, theme: e.target.value })}
+                            className="bg-white border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D]"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Date (e.g. Wed 30th Dec, 2026 – Sun 3rd Jan, 2027)"
+                            value={editingNews?.eventDate || ''}
+                            onChange={(e) => setEditingNews({ ...editingNews, eventDate: e.target.value })}
+                            className="bg-white border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D]"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Venue (e.g. Mont St Gabriel's Sec. School, Makurdi)"
+                            value={editingNews?.venue || ''}
+                            onChange={(e) => setEditingNews({ ...editingNews, venue: e.target.value })}
+                            className="bg-white border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D]"
+                          />
+                        </div>
+                      )}
 
                       <textarea
                         rows={2}

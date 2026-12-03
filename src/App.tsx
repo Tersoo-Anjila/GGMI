@@ -130,7 +130,9 @@ export default function App() {
         {/* Hero Section */}
         <HeroSection
           todayDevotional={localizedDevotionals[0]}
+          newsItems={localizedNewsItems}
           onReadDevotional={(dev) => setSelectedDevotional(dev)}
+          onSelectNews={(item) => setSelectedNews(item)}
           onOpenMemberModal={() => setIsMemberModalOpen(true)}
           onOpenConferenceModal={() => setIsConferenceModalOpen(true)}
           onOpenRepository={() => {

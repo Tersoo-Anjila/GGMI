@@ -38,6 +38,7 @@ export const NewsModal: React.FC<NewsModalProps> = ({
                   news.category === 'Urgent Prayer' ? 'bg-amber-100 text-amber-800 border border-amber-300' :
                   news.category === 'Outreach' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
                   news.category === 'Conference' ? 'bg-purple-100 text-purple-800 border border-purple-300' :
+                  news.category === 'Advert' ? 'bg-[#A68B67] text-white border border-[#8E7657]' :
                   'bg-[#E6E2DE] text-[#5A5A40]'
                 }`}>
                   {news.category}
@@ -63,6 +64,29 @@ export const NewsModal: React.FC<NewsModalProps> = ({
           {news.imageUrl && (
             <div className="rounded-xl overflow-hidden border border-[#E6E2DE] bg-stone-100 aspect-video max-h-60">
               <img src={news.imageUrl} alt={news.title} className="w-full h-full object-cover" />
+            </div>
+          )}
+
+          {(news.theme || news.eventDate || news.venue) && (
+            <div className="bg-[#F8F5F2] p-4 rounded-xl border border-[#DED4C7] space-y-2 text-xs">
+              {news.theme && (
+                <div>
+                  <span className="font-bold text-[#5A5A40] uppercase tracking-wider mr-1.5">Theme:</span>
+                  <span className="font-serif italic font-bold text-[#2D2D2D] text-sm">"{news.theme}"</span>
+                </div>
+              )}
+              {news.eventDate && (
+                <div>
+                  <span className="font-bold text-[#5A5A40] uppercase tracking-wider mr-1.5">Date:</span>
+                  <span className="font-semibold text-[#2D2D2D]">{news.eventDate}</span>
+                </div>
+              )}
+              {news.venue && (
+                <div>
+                  <span className="font-bold text-[#5A5A40] uppercase tracking-wider mr-1.5">Venue:</span>
+                  <span className="font-semibold text-[#2D2D2D]">{news.venue}</span>
+                </div>
+              )}
             </div>
           )}
 
