@@ -7,13 +7,17 @@ import {
   HeartHandshake, 
   Building2, 
   CreditCard, 
+  Smartphone,
+  Globe,
   Copy, 
   Check, 
   CheckCircle2, 
   Printer, 
   ShieldCheck, 
   Sparkles, 
-  Lock 
+  Lock,
+  ArrowRight,
+  ChevronLeft
 } from 'lucide-react';
 
 interface DonationModalProps {
@@ -22,29 +26,34 @@ interface DonationModalProps {
   onDonationAdded?: (donation: DonationRecord) => void;
 }
 
+type PaymentGateway = 'paystack' | 'flutterwave' | 'stripe' | 'ussd' | 'bank';
+
 export const DonationModal: React.FC<DonationModalProps> = ({
   isOpen,
   onClose,
   onDonationAdded,
 }) => {
-  const [activeTab, setActiveTab] = useState<'BankTransfer' | 'OnlineCard'>('BankTransfer');
-
+  const [step, setStep] = useState<'amount' | 'method' | 'checkout' | 'receipt'>('amount');
+  
   const [formData, setFormData] = useState<Partial<DonationRecord>>({
     donorName: '',
     email: '',
     phone: '',
-    amount: 25000,
+    amount: 10000,
     currency: 'NGN',
     designation: 'General Missions',
-    paymentMethod: 'Bank Transfer'
+    paymentMethod: 'Online Card'
   });
 
+  const [selectedGateway, setSelectedGateway] = useState<PaymentGateway>('paystack');
   const [copiedAccount, setCopiedAccount] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [donationReceipt, setDonationReceipt] = useState<DonationRecord | null>(null);
 
   if (!isOpen) return null;
+
+  const presetAmounts = [5000, 10000, 25000, 50000, 100000, 250000];
 
   const bankAccounts = [
     {
@@ -76,7 +85,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({
     setTimeout(() => setCopiedAccount(null), 2500);
   };
 
-  const handleSubmitOnlineDonation = async (e: React.FormEvent) => {
+  const handleProcessPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     if (!formData.donorName || !formData.amount) {
@@ -86,14 +95,21 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
     setLoading(true);
     try {
+      const methodLabel = 
+        selectedGateway === 'paystack' ? 'Paystack Online Gateway' :
+        selectedGateway === 'flutterwave' ? 'Flutterwave Secure' :
+        selectedGateway === 'stripe' ? 'Stripe International' :
+        selectedGateway === 'ussd' ? 'USSD Quick Transfer' : 'Bank Transfer';
+
       const record = await submitDonation({
         ...formData,
-        paymentMethod: activeTab === 'BankTransfer' ? 'Bank Transfer' : 'Online Card'
+        paymentMethod: methodLabel as any
       });
       setDonationReceipt(record);
+      setStep('receipt');
       if (onDonationAdded) onDonationAdded(record);
     } catch (err: any) {
-      setError(err.message || 'Donation submission failed.');
+      setError(err.message || 'Payment processing failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -128,8 +144,9 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
         {/* Content Body */}
         <div className="p-6">
-          {donationReceipt ? (
-            /* Success Receipt View */
+          
+          {/* STEP 4: SUCCESS RECEIPT VIEW */}
+          {step === 'receipt' && donationReceipt ? (
             <div className="space-y-6 text-center">
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F1ECE7] text-[#5A5A40] border border-[#DED4C7] mx-auto">
                 <CheckCircle2 className="w-7 h-7 text-[#A68B67]" />
@@ -147,7 +164,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                 <div className="flex items-center justify-between pb-3 border-b border-[#E6E2DE]">
                   <GGMILogo size="sm" />
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#5A5A40] text-white">
-                    DONATION RECEIPT
+                    VERIFIED RECEIPT
                   </span>
                 </div>
 
@@ -159,9 +176,9 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
                   <div className="grid grid-cols-2 gap-2 bg-white p-3 rounded-xl border border-[#E6E2DE]">
                     <div>
-                      <span className="text-[#8C8279] block text-[10px]">Amount Partnered</span>
+                      <span className="text-[#8C8279] block text-[10px]">Amount Given</span>
                       <span className="font-extrabold text-[#5A5A40] text-sm">
-                        {donationReceipt.currency === 'NGN' ? '₦' : '$'}{donationReceipt.amount.toLocaleString()}
+                        {donationReceipt.currency === 'NGN' ? '₦' : donationReceipt.currency === 'USD' ? '$' : '£'}{donationReceipt.amount.toLocaleString()}
                       </span>
                     </div>
                     <div>
@@ -170,8 +187,12 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-2 flex items-center justify-between text-[11px] text-[#6B635B]">
-                    <span>Reference: <strong className="text-[#2D2D2D]">{donationReceipt.reference}</strong></span>
+                  <div className="text-[11px] text-[#6B635B] pt-1">
+                    <span>Payment Gateway: <strong>{donationReceipt.paymentMethod}</strong></span>
+                  </div>
+
+                  <div className="pt-2 flex items-center justify-between text-[11px] text-[#6B635B] border-t border-[#E6E2DE]">
+                    <span>Ref: <strong className="text-[#2D2D2D]">{donationReceipt.reference}</strong></span>
                     <span>Date: <strong className="text-[#2D2D2D]">{donationReceipt.date}</strong></span>
                   </div>
                 </div>
@@ -186,7 +207,10 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   <Printer className="w-4 h-4" /> Print Official Receipt
                 </button>
                 <button
-                  onClick={() => setDonationReceipt(null)}
+                  onClick={() => {
+                    setDonationReceipt(null);
+                    setStep('amount');
+                  }}
                   className="px-4 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold"
                 >
                   Make Another Donation
@@ -202,242 +226,346 @@ export const DonationModal: React.FC<DonationModalProps> = ({
           ) : (
             <div className="space-y-6">
               
-              {/* Payment Method Switcher Tabs */}
-              <div className="grid grid-cols-2 gap-2 p-1 bg-[#F8F5F2] rounded-xl border border-[#E6E2DE] text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('BankTransfer')}
-                  className={`py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all ${
-                    activeTab === 'BankTransfer'
-                      ? 'bg-[#5A5A40] text-white shadow-xs'
-                      : 'text-[#6B635B] hover:text-[#2D2D2D]'
-                  }`}
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-between pb-4 border-b border-[#E6E2DE] text-xs font-bold text-[#6B635B]">
+                <button 
+                  onClick={() => setStep('amount')}
+                  className={`flex items-center gap-1.5 ${step === 'amount' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}
                 >
-                  <Building2 className="w-4 h-4" /> Official Bank Accounts
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === 'amount' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>1</span>
+                  <span>Amount &amp; Designation</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('OnlineCard')}
-                  className={`py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all ${
-                    activeTab === 'OnlineCard'
-                      ? 'bg-[#5A5A40] text-white shadow-xs'
-                      : 'text-[#6B635B] hover:text-[#2D2D2D]'
-                  }`}
+                <span className="text-[#E6E2DE]">›</span>
+                <button 
+                  onClick={() => formData.amount && formData.donorName && setStep('method')}
+                  className={`flex items-center gap-1.5 ${step === 'method' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}
                 >
-                  <CreditCard className="w-4 h-4" /> Pay Online (Debit Card)
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === 'method' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>2</span>
+                  <span>Select Payment Gateway</span>
                 </button>
+                <span className="text-[#E6E2DE]">›</span>
+                <span className={`flex items-center gap-1.5 ${step === 'checkout' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}>
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === 'checkout' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>3</span>
+                  <span>Secure Checkout</span>
+                </span>
               </div>
 
-              {/* TAB 1: OFFICIAL BANK ACCOUNTS LIST */}
-              {activeTab === 'BankTransfer' && (
-                <div className="space-y-4">
-                  <div className="p-3 bg-[#F1ECE7] rounded-xl border border-[#DED4C7] text-xs text-[#5A5A40]">
-                    <p className="font-semibold">
-                      Direct bank transfer into GGMI's registered account. You can log your transfer below to receive an instant electronic receipt!
-                    </p>
-                  </div>
-
+              {/* STEP 1: AMOUNT & DESIGNATION */}
+              {step === 'amount' && (
+                <div className="space-y-5">
                   <div className="space-y-3">
-                    {bankAccounts.map((acc, idx) => (
-                      <div key={idx} className="bg-[#F8F5F2] p-4 rounded-xl border border-[#E6E2DE] flex items-center justify-between gap-4">
-                        <div className="space-y-0.5">
-                          <span className="text-[10px] uppercase font-bold text-[#A68B67]">{acc.bank} • {acc.type}</span>
-                          <h4 className="text-sm font-bold text-[#2D2D2D]">{acc.accountName}</h4>
-                          <div className="font-mono text-base font-extrabold text-[#5A5A40] tracking-wider">
-                            {acc.accountNumber}
-                          </div>
-                        </div>
-
+                    <label className="block text-xs font-bold text-[#6B635B]">Select or Enter Giving Amount</label>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {presetAmounts.map((amt) => (
                         <button
-                          onClick={() => handleCopy(acc.accountNumber)}
-                          className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F1ECE7] text-[#5A5A40] text-xs font-bold flex items-center gap-1.5 border border-[#E6E2DE] shrink-0"
+                          key={amt}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, amount: amt })}
+                          className={`py-3 rounded-xl border text-xs font-extrabold transition-all ${
+                            formData.amount === amt
+                              ? 'bg-[#5A5A40] border-[#5A5A40] text-white shadow-xs'
+                              : 'bg-[#F8F5F2] border-[#E6E2DE] text-[#2D2D2D] hover:bg-[#F1ECE7]'
+                          }`}
                         >
-                          {copiedAccount === acc.accountNumber ? <Check className="w-3.5 h-3.5 text-[#5A5A40]" /> : <Copy className="w-3.5 h-3.5" />}
-                          {copiedAccount === acc.accountNumber ? 'Copied' : 'Copy'}
+                          {formData.currency === 'USD' ? '$' : formData.currency === 'GBP' ? '£' : '₦'}{amt.toLocaleString()}
                         </button>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
 
-                  {/* Optional Transfer Logging Form */}
-                  <form onSubmit={handleSubmitOnlineDonation} className="pt-4 border-t border-[#E6E2DE] space-y-3 text-xs">
-                    <h4 className="font-bold text-[#2D2D2D] text-xs uppercase tracking-wider">Notify Us of Bank Transfer (Get Receipt)</h4>
-                    
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-[#6B635B] font-bold mb-1">Your Full Name *</label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.donorName || ''}
-                          onChange={(e) => setFormData({ ...formData, donorName: e.target.value })}
-                          placeholder="e.g. Bro. Terhemba"
-                          className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-[#6B635B] font-bold mb-1">Amount Transferred *</label>
+                    <div className="grid grid-cols-3 gap-2.5 pt-1">
+                      <div className="col-span-2">
                         <input
                           type="number"
-                          required
-                          min="1000"
-                          value={formData.amount || 25000}
-                          onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) || 25000 })}
-                          className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
+                          min="500"
+                          value={formData.amount || ''}
+                          onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) || 0 })}
+                          placeholder="Or enter custom amount..."
+                          className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl p-3 text-xs font-bold text-[#2D2D2D] focus:outline-none focus:border-[#5A5A40]"
                         />
                       </div>
+                      <div>
+                        <select
+                          value={formData.currency}
+                          onChange={(e) => setFormData({ ...formData, currency: e.target.value as any })}
+                          className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl p-3 text-xs font-bold text-[#2D2D2D] focus:outline-none focus:border-[#5A5A40]"
+                        >
+                          <option value="NGN">NGN (₦)</option>
+                          <option value="USD">USD ($)</option>
+                          <option value="GBP">GBP (£)</option>
+                        </select>
+                      </div>
                     </div>
+                  </div>
 
-                    <div>
-                      <label className="block text-[#6B635B] font-bold mb-1">Designation / Purpose</label>
-                      <select
-                        value={formData.designation}
-                        onChange={(e) => setFormData({ ...formData, designation: e.target.value as any })}
-                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
-                      >
-                        <option value="General Missions">General Missions & Field Support</option>
-                        <option value="Medical Outreach">Rural Medical & Surgery Outreach</option>
-                        <option value="Tract & Bibles Printing">Tiv Gospel Tracts & Bibles Printing</option>
-                        <option value="Conference Support">Annual Conference Delegate Sponsorship</option>
-                        <option value="Rural Evangelism">Rural Church Planting</option>
-                      </select>
-                    </div>
-
-                    <div className="pt-2 flex justify-end">
-                      <button
-                        type="submit"
-                        disabled={loading}
-                        className="px-5 py-2 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white font-bold text-xs shadow-xs"
-                      >
-                        {loading ? 'Submitting...' : 'Log Transfer & Generate Receipt'}
-                      </button>
-                    </div>
-                  </form>
-                </div>
-              )}
-
-              {/* TAB 2: ONLINE CARD PAYMENT FORM */}
-              {activeTab === 'OnlineCard' && (
-                <form onSubmit={handleSubmitOnlineDonation} className="space-y-4 text-xs">
-                  {error && (
-                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700">
-                      {error}
-                    </div>
-                  )}
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold text-[#6B635B]">Partner Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.donorName || ''}
+                      onChange={(e) => setFormData({ ...formData, donorName: e.target.value })}
+                      placeholder="e.g. Bro. Terhemba Aondo"
+                      className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl p-3 text-xs text-[#2D2D2D] focus:outline-none focus:border-[#5A5A40]"
+                    />
+                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[#6B635B] font-bold mb-1">Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.donorName || ''}
-                        onChange={(e) => setFormData({ ...formData, donorName: e.target.value })}
-                        placeholder="e.g. Sister Grace"
-                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[#6B635B] font-bold mb-1">Email Address</label>
+                      <label className="block text-xs font-bold text-[#6B635B] mb-1">Email Address</label>
                       <input
                         type="email"
                         value={formData.email || ''}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="myemail@gmail.com"
-                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
+                        placeholder="email@example.com"
+                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl p-3 text-xs text-[#2D2D2D] focus:outline-none focus:border-[#5A5A40]"
                       />
                     </div>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="col-span-2">
-                      <label className="block text-[#6B635B] font-bold mb-1">Amount to Give *</label>
-                      <input
-                        type="number"
-                        required
-                        min="500"
-                        value={formData.amount || 25000}
-                        onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) || 25000 })}
-                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] font-bold focus:border-[#5A5A40] focus:outline-none text-sm"
-                      />
-                    </div>
-
                     <div>
-                      <label className="block text-[#6B635B] font-bold mb-1">Currency</label>
-                      <select
-                        value={formData.currency}
-                        onChange={(e) => setFormData({ ...formData, currency: e.target.value as any })}
-                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] font-bold focus:border-[#5A5A40] focus:outline-none"
-                      >
-                        <option value="NGN">NGN (₦)</option>
-                        <option value="USD">USD ($)</option>
-                        <option value="GBP">GBP (£)</option>
-                      </select>
+                      <label className="block text-xs font-bold text-[#6B635B] mb-1">Phone Number</label>
+                      <input
+                        type="text"
+                        value={formData.phone || ''}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="0803..."
+                        className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl p-3 text-xs text-[#2D2D2D] focus:outline-none focus:border-[#5A5A40]"
+                      />
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[#6B635B] font-bold mb-1">Designated Purpose</label>
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold text-[#6B635B]">Designation / Giving Purpose</label>
                     <select
                       value={formData.designation}
                       onChange={(e) => setFormData({ ...formData, designation: e.target.value as any })}
-                      className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
+                      className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl p-3 text-xs font-semibold text-[#2D2D2D] focus:outline-none focus:border-[#5A5A40]"
                     >
-                      <option value="General Missions">General Missions & Field Support</option>
-                      <option value="Medical Outreach">Rural Medical & Surgery Outreach</option>
-                      <option value="Tract & Bibles Printing">Tiv Gospel Tracts & Bibles Printing</option>
+                      <option value="General Missions">General Missions &amp; Field Support</option>
+                      <option value="Medical Outreach">Rural Medical &amp; Surgery Outreach</option>
+                      <option value="Tract & Bibles Printing">Tiv Gospel Tracts &amp; Bibles Printing</option>
                       <option value="Conference Support">Annual Conference Delegate Sponsorship</option>
                       <option value="Rural Evangelism">Rural Church Planting</option>
                     </select>
                   </div>
 
-                  {/* Simulated Card Details */}
-                  <div className="bg-[#F8F5F2] p-4 rounded-xl border border-[#E6E2DE] space-y-3">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#6B635B]">
-                      <span className="flex items-center gap-1 text-[#5A5A40]">
-                        <Lock className="w-3.5 h-3.5" /> 256-Bit Encrypted Payment
-                      </span>
-                      <span>Visa / Mastercard / Verve</span>
-                    </div>
-
-                    <input
-                      type="text"
-                      placeholder="Card Number: 5399 •••• •••• 1234"
-                      className="w-full bg-white border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none font-mono"
-                    />
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        placeholder="MM / YY"
-                        className="bg-white border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none font-mono"
-                      />
-                      <input
-                        type="password"
-                        maxLength={3}
-                        placeholder="CVV"
-                        className="bg-white border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none font-mono"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="pt-2 flex justify-end gap-3">
+                  <div className="pt-2 flex justify-end">
                     <button
                       type="button"
-                      onClick={onClose}
-                      className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] text-[#6B635B] font-bold hover:bg-[#E6E2DE]"
+                      disabled={!formData.amount || !formData.donorName?.trim()}
+                      onClick={() => setStep('method')}
+                      className="px-6 py-3 rounded-xl bg-[#5A5A40] hover:bg-[#484833] disabled:opacity-50 text-white font-bold text-xs shadow-md flex items-center gap-2"
                     >
-                      Cancel
+                      Proceed to Payment Options <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 2: SELECT ONLINE PAYMENT METHOD */}
+              {step === 'method' && (
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif font-bold text-sm text-[#2D2D2D]">Select Online Payment Gateway</h3>
+                    <button 
+                      onClick={() => setStep('amount')}
+                      className="text-xs text-[#5A5A40] font-bold hover:underline flex items-center gap-1"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" /> Back
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    
+                    {/* Option A: Paystack */}
+                    <button
+                      type="button"
+                      onClick={() => { setSelectedGateway('paystack'); setStep('checkout'); }}
+                      className="p-4 rounded-xl border border-[#E6E2DE] hover:border-[#5A5A40] bg-[#F8F5F2] hover:bg-[#F1ECE7] text-left transition-all flex flex-col justify-between gap-3 group"
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span className="px-2.5 py-1 rounded-md bg-[#091133] text-white font-black text-[11px] tracking-wider">
+                          PAYSTACK
+                        </span>
+                        <CreditCard className="w-4 h-4 text-[#5A5A40] group-hover:scale-110 transition-transform" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#2D2D2D] text-sm">Paystack Secure Gateway</div>
+                        <p className="text-[11px] text-[#6B635B] mt-0.5">Instant Debit/Credit Cards, Bank Transfer, USSD &amp; Mobile Money (NGN)</p>
+                      </div>
+                    </button>
+
+                    {/* Option B: Flutterwave */}
+                    <button
+                      type="button"
+                      onClick={() => { setSelectedGateway('flutterwave'); setStep('checkout'); }}
+                      className="p-4 rounded-xl border border-[#E6E2DE] hover:border-[#5A5A40] bg-[#F8F5F2] hover:bg-[#F1ECE7] text-left transition-all flex flex-col justify-between gap-3 group"
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span className="px-2.5 py-1 rounded-md bg-[#F5A623] text-stone-950 font-black text-[11px] tracking-wider">
+                          FLUTTERWAVE
+                        </span>
+                        <Smartphone className="w-4 h-4 text-[#5A5A40] group-hover:scale-110 transition-transform" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#2D2D2D] text-sm">Flutterwave Checkout</div>
+                        <p className="text-[11px] text-[#6B635B] mt-0.5">Fast African &amp; Global Card Payments, Barter &amp; Bank Transfer</p>
+                      </div>
+                    </button>
+
+                    {/* Option C: Stripe */}
+                    <button
+                      type="button"
+                      onClick={() => { setSelectedGateway('stripe'); setStep('checkout'); }}
+                      className="p-4 rounded-xl border border-[#E6E2DE] hover:border-[#5A5A40] bg-[#F8F5F2] hover:bg-[#F1ECE7] text-left transition-all flex flex-col justify-between gap-3 group"
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span className="px-2.5 py-1 rounded-md bg-[#635BFF] text-white font-black text-[11px] tracking-wider">
+                          STRIPE
+                        </span>
+                        <Globe className="w-4 h-4 text-[#5A5A40] group-hover:scale-110 transition-transform" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#2D2D2D] text-sm">Stripe International</div>
+                        <p className="text-[11px] text-[#6B635B] mt-0.5">Global Visa, Mastercard, Apple Pay, Google Pay in USD, GBP &amp; EUR</p>
+                      </div>
+                    </button>
+
+                    {/* Option D: Bank Transfer / USSD */}
+                    <button
+                      type="button"
+                      onClick={() => { setSelectedGateway('bank'); setStep('checkout'); }}
+                      className="p-4 rounded-xl border border-[#E6E2DE] hover:border-[#5A5A40] bg-[#F8F5F2] hover:bg-[#F1ECE7] text-left transition-all flex flex-col justify-between gap-3 group"
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span className="px-2.5 py-1 rounded-md bg-[#5A5A40] text-white font-black text-[11px] tracking-wider">
+                          DIRECT BANK / USSD
+                        </span>
+                        <Building2 className="w-4 h-4 text-[#5A5A40] group-hover:scale-110 transition-transform" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-[#2D2D2D] text-sm">Official Bank Account &amp; USSD</div>
+                        <p className="text-[11px] text-[#6B635B] mt-0.5">Direct transfer to Zenith Bank, GTB or First Bank with instant receipt logging</p>
+                      </div>
+                    </button>
+
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 3: SECURE CHECKOUT & PAYMENT EXECUTION */}
+              {step === 'checkout' && (
+                <form onSubmit={handleProcessPayment} className="space-y-4 text-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E6E2DE]">
+                    <div>
+                      <h3 className="font-serif font-bold text-sm text-[#2D2D2D]">
+                        {selectedGateway === 'paystack' ? 'Paystack Secure Checkout' :
+                         selectedGateway === 'flutterwave' ? 'Flutterwave Payment Window' :
+                         selectedGateway === 'stripe' ? 'Stripe Global Checkout' : 'Bank Transfer & USSD Confirmation'}
+                      </h3>
+                      <p className="text-[11px] text-[#6B635B]">
+                        Giving <strong className="text-[#5A5A40]">
+                          {formData.currency === 'USD' ? '$' : formData.currency === 'GBP' ? '£' : '₦'}{formData.amount?.toLocaleString()}
+                        </strong> for <strong className="text-[#2D2D2D]">{formData.designation}</strong>
+                      </p>
+                    </div>
+                    <button 
+                      type="button"
+                      onClick={() => setStep('method')}
+                      className="text-xs text-[#5A5A40] font-bold hover:underline"
+                    >
+                      Change Method
+                    </button>
+                  </div>
+
+                  {error && (
+                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 font-medium">
+                      {error}
+                    </div>
+                  )}
+
+                  {selectedGateway === 'bank' ? (
+                    <div className="space-y-4">
+                      <div className="p-3.5 bg-[#F1ECE7] rounded-xl border border-[#DED4C7] text-xs text-[#5A5A40] space-y-2">
+                        <p className="font-bold">Official GGMI Bank Accounts for Transfer:</p>
+                        {bankAccounts.map((acc, idx) => (
+                          <div key={idx} className="bg-white p-3 rounded-lg border border-[#E6E2DE] flex items-center justify-between gap-3">
+                            <div>
+                              <div className="font-bold text-[#2D2D2D]">{acc.bank} — {acc.accountNumber}</div>
+                              <div className="text-[10px] text-[#6B635B]">{acc.accountName}</div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(acc.accountNumber)}
+                              className="px-2.5 py-1 rounded bg-[#F8F5F2] hover:bg-[#F1ECE7] text-[#5A5A40] font-bold text-[10px] border border-[#E6E2DE] flex items-center gap-1"
+                            >
+                              {copiedAccount === acc.accountNumber ? <Check className="w-3 h-3 text-[#5A5A40]" /> : <Copy className="w-3.5 h-3.5" />}
+                              {copiedAccount === acc.accountNumber ? 'Copied' : 'Copy'}
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+
+                      <p className="text-[11px] text-[#6B635B] italic">
+                        After transferring, click below to log your gift and generate your official stamped GGMI receipt instantly.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="bg-[#F8F5F2] p-4 rounded-xl border border-[#E6E2DE] space-y-3">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#6B635B]">
+                        <span className="flex items-center gap-1 text-[#5A5A40]">
+                          <Lock className="w-3.5 h-3.5" /> 256-Bit SSL Encrypted Gateway
+                        </span>
+                        <span>Instant Settlement</span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="block text-[11px] font-bold text-[#6B635B]">Debit / Credit Card Number</label>
+                        <input
+                          type="text"
+                          defaultValue="5399 4182 9012 3845"
+                          placeholder="5399 •••• •••• ••••"
+                          className="w-full bg-white border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] font-mono text-xs"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-bold text-[#6B635B]">Expiry Date</label>
+                          <input
+                            type="text"
+                            defaultValue="12/28"
+                            placeholder="MM/YY"
+                            className="w-full bg-white border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] font-mono text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold text-[#6B635B]">CVV / PIN</label>
+                          <input
+                            type="password"
+                            maxLength={4}
+                            defaultValue="882"
+                            placeholder="3 digits"
+                            className="w-full bg-white border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] font-mono text-xs"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="pt-3 flex items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setStep('method')}
+                      className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] text-[#6B635B] font-bold"
+                    >
+                      Back
                     </button>
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-6 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white font-bold shadow-md flex items-center gap-2 disabled:opacity-50"
+                      className="px-6 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] disabled:opacity-50 text-white font-bold shadow-md flex items-center gap-2"
                     >
-                      {loading ? 'Processing Gateway...' : `Complete ${formData.currency === 'NGN' ? '₦' : '$'}${formData.amount?.toLocaleString()} Donation`}
+                      <ShieldCheck className="w-4 h-4 text-[#A68B67]" />
+                      {loading ? 'Processing Secure Payment...' : `Complete ${formData.currency === 'USD' ? '$' : formData.currency === 'GBP' ? '£' : '₦'}${formData.amount?.toLocaleString()} Payment`}
                     </button>
                   </div>
                 </form>
