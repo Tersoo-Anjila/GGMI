@@ -99,30 +99,32 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2D2D]/80 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white border border-[#E6E2DE] rounded-2xl max-w-2xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#2D2D2D]/80 backdrop-blur-xs">
+      <div className="bg-white border border-[#E6E2DE] rounded-t-2xl sm:rounded-2xl max-w-2xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[90vh]">
         
         {/* Modal Header */}
-        <div className="bg-[#F1ECE7] px-6 py-4 border-b border-[#E6E2DE] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold">
+        <div className="bg-[#F1ECE7] px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E6E2DE] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold shrink-0">
               <UserPlus className="w-5 h-5" />
             </div>
-            <div>
-              <h2 className="text-xl font-serif font-bold text-[#2D2D2D]">GGMI Membership Registration</h2>
-              <p className="text-xs text-[#6B635B]">Join Global Gospel Missions Initiative as an official member</p>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-xl font-serif font-bold text-[#2D2D2D] truncate">GGMI Membership Registration</h2>
+              <p className="text-[11px] sm:text-xs text-[#6B635B] truncate">Join Global Gospel Missions Initiative as an official member</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors shrink-0"
+            aria-label="Close membership registration"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6 pb-safe overflow-y-auto flex-1 overscroll-contain">
           {registeredMember ? (
             /* Success & Membership Digital Badge View */
             <div className="space-y-6 text-center">
@@ -192,22 +194,25 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-2">
                 <button
+                  type="button"
                   onClick={handlePrintCard}
-                  className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#2D2D2D] text-xs font-bold flex items-center gap-2 border border-[#DED4C7]"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#2D2D2D] text-xs font-bold inline-flex items-center justify-center gap-2 border border-[#DED4C7]"
                 >
                   <Printer className="w-4 h-4" /> Print / Save Card
                 </button>
                 <button
+                  type="button"
                   onClick={() => setRegisteredMember(null)}
-                  className="px-4 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold"
                 >
                   Register Another Member
                 </button>
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#6B635B] text-xs font-bold"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#6B635B] text-xs font-bold"
                 >
                   Done
                 </button>
@@ -248,13 +253,13 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-[#6B635B] font-bold mb-1">Sex *</label>
                   <select
                     value={formData.sex}
                     onChange={(e) => setFormData({ ...formData, sex: e.target.value as 'Male' | 'Female' })}
-                    className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
+                    className="w-full min-h-[44px] bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl px-3 py-2.5 text-sm sm:text-xs text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -269,16 +274,16 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                     max="100"
                     value={formData.age || 25}
                     onChange={(e) => setFormData({ ...formData, age: parseInt(e.target.value) || 25 })}
-                    className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
+                    className="w-full min-h-[44px] bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl px-3 py-2.5 text-sm sm:text-xs text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
                   />
                 </div>
 
-                <div>
+                <div className="col-span-2 sm:col-span-1">
                   <label className="block text-[#6B635B] font-bold mb-1">Marital Status *</label>
                   <select
                     value={formData.maritalStatus}
                     onChange={(e) => setFormData({ ...formData, maritalStatus: e.target.value as any })}
-                    className="w-full bg-[#F8F5F2] border border-[#E6E2DE] rounded-lg p-2.5 text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
+                    className="w-full min-h-[44px] bg-[#F8F5F2] border border-[#E6E2DE] rounded-xl px-3 py-2.5 text-sm sm:text-xs text-[#2D2D2D] focus:border-[#5A5A40] focus:outline-none"
                   >
                     <option value="Single">Single</option>
                     <option value="Married">Married</option>
@@ -377,18 +382,18 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-3">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#6B635B] font-bold"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#6B635B] font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white font-bold shadow-md flex items-center gap-2 disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white font-bold shadow-md inline-flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {loading ? 'Saving...' : 'Complete Registration'}
                 </button>

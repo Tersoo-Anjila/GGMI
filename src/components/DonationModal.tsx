@@ -120,30 +120,32 @@ export const DonationModal: React.FC<DonationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2D2D]/80 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white border border-[#E6E2DE] rounded-2xl max-w-2xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#2D2D2D]/80 backdrop-blur-xs">
+      <div className="bg-white border border-[#E6E2DE] rounded-t-2xl sm:rounded-2xl max-w-2xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[90vh]">
         
         {/* Header */}
-        <div className="bg-[#F1ECE7] px-6 py-4 border-b border-[#E6E2DE] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold">
+        <div className="bg-[#F1ECE7] px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E6E2DE] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold shrink-0">
               <HeartHandshake className="w-5 h-5" />
             </div>
-            <div>
-              <h2 className="text-xl font-serif font-bold text-[#2D2D2D]">Partner & Donate to GGMI</h2>
-              <p className="text-xs text-[#6B635B]">Support rural crusades, medical relief, and free Bible distribution</p>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-xl font-serif font-bold text-[#2D2D2D] truncate">Partner &amp; Donate to GGMI</h2>
+              <p className="text-[11px] sm:text-xs text-[#6B635B] truncate">Support crusades, medical relief &amp; Bible distribution</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors shrink-0"
+            aria-label="Close donation dialog"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6 pb-safe overflow-y-auto flex-1 overscroll-contain">
           
           {/* STEP 4: SUCCESS RECEIPT VIEW */}
           {step === 'receipt' && donationReceipt ? (
@@ -199,63 +201,71 @@ export const DonationModal: React.FC<DonationModalProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-2">
                 <button
+                  type="button"
                   onClick={handlePrintReceipt}
-                  className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#2D2D2D] text-xs font-bold flex items-center gap-2 border border-[#DED4C7]"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#2D2D2D] text-xs font-bold inline-flex items-center justify-center gap-2 border border-[#DED4C7]"
                 >
                   <Printer className="w-4 h-4" /> Print Official Receipt
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     setDonationReceipt(null);
                     setStep('amount');
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold"
                 >
                   Make Another Donation
                 </button>
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#6B635B] text-xs font-bold"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F1ECE7] hover:bg-[#E6E2DE] text-[#6B635B] text-xs font-bold"
                 >
                   Close
                 </button>
               </div>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               
-              {/* Progress Indicator */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#E6E2DE] text-xs font-bold text-[#6B635B]">
+              {/* Progress Indicator (compact labels on mobile) */}
+              <div className="flex items-center justify-between gap-1.5 pb-3.5 border-b border-[#E6E2DE] text-[11px] sm:text-xs font-bold text-[#6B635B]">
                 <button 
+                  type="button"
                   onClick={() => setStep('amount')}
-                  className={`flex items-center gap-1.5 ${step === 'amount' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}
+                  className={`flex items-center gap-1.5 min-h-[36px] whitespace-nowrap ${step === 'amount' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}
                 >
-                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === 'amount' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>1</span>
-                  <span>Amount &amp; Designation</span>
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0 ${step === 'amount' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>1</span>
+                  <span className="sm:hidden">Amount</span>
+                  <span className="hidden sm:inline">Amount &amp; Purpose</span>
                 </button>
-                <span className="text-[#E6E2DE]">›</span>
+                <span className="text-[#DED4C7] shrink-0">›</span>
                 <button 
+                  type="button"
                   onClick={() => formData.amount && formData.donorName && setStep('method')}
-                  className={`flex items-center gap-1.5 ${step === 'method' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}
+                  className={`flex items-center gap-1.5 min-h-[36px] whitespace-nowrap ${step === 'method' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}
                 >
-                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === 'method' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>2</span>
-                  <span>Select Payment Gateway</span>
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0 ${step === 'method' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>2</span>
+                  <span className="sm:hidden">Gateway</span>
+                  <span className="hidden sm:inline">Payment Gateway</span>
                 </button>
-                <span className="text-[#E6E2DE]">›</span>
-                <span className={`flex items-center gap-1.5 ${step === 'checkout' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}>
-                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === 'checkout' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>3</span>
-                  <span>Secure Checkout</span>
+                <span className="text-[#DED4C7] shrink-0">›</span>
+                <span className={`flex items-center gap-1.5 min-h-[36px] whitespace-nowrap ${step === 'checkout' ? 'text-[#5A5A40]' : 'text-[#8C8279]'}`}>
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0 ${step === 'checkout' ? 'bg-[#5A5A40] text-white' : 'bg-[#E6E2DE] text-[#6B635B]'}`}>3</span>
+                  <span className="sm:hidden">Checkout</span>
+                  <span className="hidden sm:inline">Secure Checkout</span>
                 </span>
               </div>
 
               {/* STEP 1: AMOUNT & DESIGNATION */}
               {step === 'amount' && (
-                <div className="space-y-5">
+                <div className="space-y-4 sm:space-y-5">
                   <div className="space-y-3">
                     <label className="block text-xs font-bold text-[#6B635B]">Select or Enter Giving Amount</label>
-                    <div className="grid grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
                       {presetAmounts.map((amt) => (
                         <button
                           key={amt}
@@ -352,9 +362,9 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                       type="button"
                       disabled={!formData.amount || !formData.donorName?.trim()}
                       onClick={() => setStep('method')}
-                      className="px-6 py-3 rounded-xl bg-[#5A5A40] hover:bg-[#484833] disabled:opacity-50 text-white font-bold text-xs shadow-md flex items-center gap-2"
+                      className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-[#5A5A40] hover:bg-[#484833] disabled:opacity-50 text-white font-bold text-xs shadow-md inline-flex items-center justify-center gap-2"
                     >
-                      Proceed to Payment Options <ArrowRight className="w-4 h-4" />
+                      Proceed to Payment Options <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   </div>
                 </div>
@@ -487,17 +497,17 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                       <div className="p-3.5 bg-[#F1ECE7] rounded-xl border border-[#DED4C7] text-xs text-[#5A5A40] space-y-2">
                         <p className="font-bold">Official GGMI Bank Accounts for Transfer:</p>
                         {bankAccounts.map((acc, idx) => (
-                          <div key={idx} className="bg-white p-3 rounded-lg border border-[#E6E2DE] flex items-center justify-between gap-3">
-                            <div>
-                              <div className="font-bold text-[#2D2D2D]">{acc.bank} — {acc.accountNumber}</div>
-                              <div className="text-[10px] text-[#6B635B]">{acc.accountName}</div>
+                          <div key={idx} className="bg-white p-3 rounded-lg border border-[#E6E2DE] flex flex-col xs:flex-row xs:items-center justify-between gap-2.5">
+                            <div className="min-w-0">
+                              <div className="font-bold text-[#2D2D2D] tabular-nums">{acc.bank} — {acc.accountNumber}</div>
+                              <div className="text-[10px] text-[#6B635B] truncate">{acc.accountName} • {acc.currency}</div>
                             </div>
                             <button
                               type="button"
                               onClick={() => handleCopy(acc.accountNumber)}
-                              className="px-2.5 py-1 rounded bg-[#F8F5F2] hover:bg-[#F1ECE7] text-[#5A5A40] font-bold text-[10px] border border-[#E6E2DE] flex items-center gap-1"
+                              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F8F5F2] hover:bg-[#F1ECE7] text-[#5A5A40] font-bold text-[11px] border border-[#E6E2DE] inline-flex items-center justify-center gap-1.5 shrink-0"
                             >
-                              {copiedAccount === acc.accountNumber ? <Check className="w-3 h-3 text-[#5A5A40]" /> : <Copy className="w-3.5 h-3.5" />}
+                              {copiedAccount === acc.accountNumber ? <Check className="w-3.5 h-3.5 text-[#5A5A40]" /> : <Copy className="w-3.5 h-3.5" />}
                               {copiedAccount === acc.accountNumber ? 'Copied' : 'Copy'}
                             </button>
                           </div>
@@ -551,21 +561,21 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                     </div>
                   )}
 
-                  <div className="pt-3 flex items-center justify-end gap-3">
+                  <div className="pt-3 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       onClick={() => setStep('method')}
-                      className="px-4 py-2.5 rounded-xl bg-[#F1ECE7] text-[#6B635B] font-bold"
+                      className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F1ECE7] text-[#6B635B] font-bold"
                     >
                       Back
                     </button>
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-6 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] disabled:opacity-50 text-white font-bold shadow-md flex items-center gap-2"
+                      className="w-full sm:w-auto min-h-[46px] px-6 py-2.5 rounded-xl bg-[#5A5A40] hover:bg-[#484833] disabled:opacity-50 text-white font-bold shadow-md inline-flex items-center justify-center gap-2 tabular-nums"
                     >
-                      <ShieldCheck className="w-4 h-4 text-[#A68B67]" />
-                      {loading ? 'Processing Secure Payment...' : `Complete ${formData.currency === 'USD' ? '$' : formData.currency === 'GBP' ? '£' : '₦'}${formData.amount?.toLocaleString()} Payment`}
+                      <ShieldCheck className="w-4 h-4 text-[#E5D4BD] shrink-0" />
+                      {loading ? 'Processing...' : `Complete ${formData.currency === 'USD' ? '$' : formData.currency === 'GBP' ? '£' : '₦'}${formData.amount?.toLocaleString()} Payment`}
                     </button>
                   </div>
                 </form>

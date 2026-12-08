@@ -31,30 +31,32 @@ export const DevotionalModal: React.FC<DevotionalModalProps> = ({
   const shareSummary = `Scripture: ${devotional.scriptureRef}\n"${devotional.scriptureText}"\n\nPrayer Point: ${devotional.prayerPoint}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2D2D]/80 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white border border-[#E6E2DE] rounded-2xl max-w-2xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#2D2D2D]/80 backdrop-blur-xs">
+      <div className="bg-white border border-[#E6E2DE] rounded-t-2xl sm:rounded-2xl max-w-2xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[90vh]">
         
         {/* Header */}
-        <div className="bg-[#F1ECE7] px-6 py-4 border-b border-[#E6E2DE] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold">
+        <div className="bg-[#F1ECE7] px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E6E2DE] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
-            <div>
-              <span className="text-[10px] text-[#A68B67] font-mono font-bold uppercase block">{devotional.date} • {devotional.theme}</span>
-              <h3 className="text-base sm:text-lg font-serif font-bold text-[#2D2D2D] line-clamp-1">{devotional.title}</h3>
+            <div className="min-w-0">
+              <span className="text-[10px] text-[#A68B67] font-mono tabular-nums font-bold uppercase block truncate">{devotional.date} • {devotional.theme}</span>
+              <h3 className="text-sm sm:text-lg font-serif font-bold text-[#2D2D2D] line-clamp-1">{devotional.title}</h3>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors shrink-0"
+            aria-label="Close devotional"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6 overflow-y-auto flex-1">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 overflow-y-auto flex-1 overscroll-contain">
           
           {/* Scripture Box */}
           <div className="bg-[#F8F5F2] p-4 rounded-xl border-l-4 border-[#5A5A40] space-y-1">
@@ -115,18 +117,20 @@ export const DevotionalModal: React.FC<DevotionalModalProps> = ({
         </div>
 
         {/* Footer actions */}
-        <div className="bg-[#F1ECE7] px-6 py-4 border-t border-[#E6E2DE] flex items-center justify-between shrink-0">
+        <div className="bg-[#F1ECE7] px-4 sm:px-6 py-3.5 sm:py-4 pb-safe border-t border-[#E6E2DE] flex items-center justify-between gap-2.5 shrink-0">
           <button
+            type="button"
             onClick={handleCopy}
-            className="px-4 py-2 rounded-xl bg-white hover:bg-[#F8F5F2] text-[#5A5A40] text-xs font-bold flex items-center gap-2 border border-[#E6E2DE]"
+            className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#F8F5F2] text-[#5A5A40] text-xs font-bold inline-flex items-center justify-center gap-2 border border-[#E6E2DE]"
           >
-            {copied ? <Check className="w-4 h-4 text-[#5A5A40]" /> : <Copy className="w-4 h-4" />}
-            {copied ? (currentLanguage === 'Tiv' ? 'I Copy sha Clipboard' : 'Copied to Clipboard') : (currentLanguage === 'Tiv' ? 'Copy Aond Oron' : 'Copy Exhortation')}
+            {copied ? <Check className="w-4 h-4 text-[#5A5A40] shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
+            <span className="truncate">{copied ? (currentLanguage === 'Tiv' ? 'I Copy!' : 'Copied') : (currentLanguage === 'Tiv' ? 'Copy Aond Oron' : 'Copy Exhortation')}</span>
           </button>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold shadow-xs"
+            className="min-h-[44px] px-5 py-2 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold shadow-xs shrink-0"
           >
             {currentLanguage === 'Tiv' ? 'Cir' : 'Close'}
           </button>

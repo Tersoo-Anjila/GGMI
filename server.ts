@@ -310,6 +310,35 @@ async function startServer() {
     res.json({ success: true });
   });
 
+  // Add / Edit Testimonial
+  app.post("/api/testimonials", (req, res) => {
+    const item = req.body;
+    if (!item?.name || !item?.content) {
+      return res.status(400).json({ error: "Name and testimony content are required." });
+    }
+    if (!currentStore.testimonials) currentStore.testimonials = [];
+    if (item.id) {
+      currentStore.testimonials = currentStore.testimonials.map(t =>
+        t.id === item.id ? { ...t, ...item } : t
+      );
+    } else {
+      item.id = "test-" + Date.now();
+      item.type = item.type || "text";
+      item.featured = Boolean(item.featured);
+      currentStore.testimonials.unshift(item);
+    }
+    saveStore(currentStore);
+    res.json({ success: true, testimonial: item });
+  });
+
+  app.delete("/api/testimonials/:id", (req, res) => {
+    if (currentStore.testimonials) {
+      currentStore.testimonials = currentStore.testimonials.filter(t => t.id !== req.params.id);
+      saveStore(currentStore);
+    }
+    res.json({ success: true });
+  });
+
   // Submit Contact Message API (Public)
   app.post("/api/contact", (req, res) => {
     const { name, email, phone, subject, message } = req.body;
@@ -331,6 +360,21 @@ async function startServer() {
     currentStore.contactMessages.unshift(messageRecord);
     saveStore(currentStore);
     res.status(201).json({ success: true, message: messageRecord });
+  });
+
+  // Mark Contact Message as Read (Admin)
+  app.post("/api/admin/messages/read", (req, res) => {
+    const { id } = req.body;
+    if (!id) return res.status(400).json({ error: "Message ID required" });
+
+    currentStore.contactMessages = (currentStore.contactMessages || []).map(m => {
+      if (m.id === id && m.status === 'Unread') {
+        return { ...m, status: 'Read' as const };
+      }
+      return m;
+    });
+    saveStore(currentStore);
+    res.json({ success: true, messages: currentStore.contactMessages });
   });
 
   // Reply / Update Contact Message (Admin)

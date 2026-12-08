@@ -16,23 +16,23 @@ export const GGMILogo: React.FC<LogoProps> = ({
   className = '' 
 }) => {
   const sizeMap = {
-    sm: 'w-14 h-14',
-    md: 'w-16 h-16 sm:w-20 sm:h-20',
-    lg: 'w-24 h-24 sm:w-28 sm:h-28',
-    xl: 'w-32 h-32 sm:w-36 sm:h-36'
+    sm: 'w-9 h-9 sm:w-12 sm:h-12',
+    md: 'w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16',
+    lg: 'w-16 h-16 sm:w-24 sm:h-24',
+    xl: 'w-24 h-24 sm:w-32 sm:h-32'
   };
 
   const textMap = {
-    sm: { title: 'text-lg', sub: 'text-[10px]', verse: 'text-[9px]' },
-    md: { title: 'text-2xl', sub: 'text-[11px]', verse: 'text-[10px]' },
-    lg: { title: 'text-3xl', sub: 'text-xs', verse: 'text-[11px]' },
-    xl: { title: 'text-4xl', sub: 'text-sm', verse: 'text-xs' }
+    sm: { title: 'text-base sm:text-lg', sub: 'text-[9px] sm:text-[10px]', verse: 'text-[8px] sm:text-[9px]' },
+    md: { title: 'text-lg sm:text-xl lg:text-2xl', sub: 'text-[8.5px] sm:text-[10px] lg:text-[11px]', verse: 'text-[8px] sm:text-[9px] lg:text-[10px]' },
+    lg: { title: 'text-2xl sm:text-3xl', sub: 'text-[10px] sm:text-xs', verse: 'text-[9px] sm:text-[11px]' },
+    xl: { title: 'text-3xl sm:text-4xl', sub: 'text-xs sm:text-sm', verse: 'text-[10px] sm:text-xs' }
   };
 
   const isLight = variant === 'light';
 
   return (
-    <div className={`flex items-center gap-3.5 select-none ${className}`}>
+    <div className={`flex items-center gap-2 sm:gap-3 select-none min-w-0 ${className}`}>
       {/* Official Emblem Icon */}
       <div className={`relative flex items-center justify-center shrink-0 ${sizeMap[size]}`}>
         {useImageAsset ? (
@@ -108,14 +108,14 @@ export const GGMILogo: React.FC<LogoProps> = ({
       </div>
 
       {showText && (
-        <div className="flex flex-col leading-tight">
+        <div className="flex flex-col leading-tight min-w-0">
           <div className={`font-serif font-extrabold tracking-tight ${isLight ? 'text-white' : 'text-[#2D2D2D]'} ${textMap[size].title}`}>
             GGMI
           </div>
-          <div className={`font-sans font-bold tracking-wider uppercase ${isLight ? 'text-[#DED4C7]' : 'text-[#5A5A40]'} ${textMap[size].sub}`}>
+          <div className={`font-sans font-bold tracking-wider uppercase truncate ${isLight ? 'text-[#DED4C7]' : 'text-[#5A5A40]'} ${textMap[size].sub}`}>
             Global Gospel Missions Initiative
           </div>
-          <div className={`font-mono font-semibold ${isLight ? 'text-[#CBB598]' : 'text-[#A68B67]'} ${textMap[size].verse}`}>
+          <div className={`font-mono font-semibold hidden sm:block ${isLight ? 'text-[#CBB598]' : 'text-[#A68B67]'} ${textMap[size].verse}`}>
             Matt. 28:18-20
           </div>
         </div>

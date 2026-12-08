@@ -105,7 +105,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950">
+    <div className="min-h-screen bg-[#F8F5F2] text-[#2D2D2D] font-sans overflow-x-clip selection:bg-amber-500 selection:text-stone-950">
       
       {/* News & Urgent Prayer Ticker */}
       <NewsTicker

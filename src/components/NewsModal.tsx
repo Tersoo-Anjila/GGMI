@@ -19,21 +19,21 @@ export const NewsModal: React.FC<NewsModalProps> = ({
   const isTiv = currentLanguage === 'Tiv';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2D2D]/80 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white border border-[#E6E2DE] rounded-2xl max-w-xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#2D2D2D]/80 backdrop-blur-xs">
+      <div className="bg-white border border-[#E6E2DE] rounded-t-2xl sm:rounded-2xl max-w-xl w-full text-[#2D2D2D] shadow-2xl overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[90vh]">
         
         {/* Header */}
-        <div className="bg-[#F1ECE7] px-6 py-4 border-b border-[#E6E2DE] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold">
+        <div className="bg-[#F1ECE7] px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E6E2DE] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 rounded-xl bg-[#5A5A40] text-white font-bold shrink-0">
               {news.category === 'Urgent Prayer' ? (
                 <AlertCircle className="w-5 h-5 text-amber-300" />
               ) : (
                 <Radio className="w-5 h-5 text-white" />
               )}
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase ${
                   news.category === 'Urgent Prayer' ? 'bg-amber-100 text-amber-800 border border-amber-300' :
                   news.category === 'Outreach' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
@@ -43,27 +43,29 @@ export const NewsModal: React.FC<NewsModalProps> = ({
                 }`}>
                   {news.category}
                 </span>
-                <span className="text-[10px] text-[#8C8279] font-mono">{news.date}</span>
+                <span className="text-[10px] text-[#8C8279] font-mono tabular-nums">{news.date}</span>
               </div>
-              <h3 className="text-base sm:text-lg font-serif font-bold text-[#2D2D2D] line-clamp-1 mt-0.5">
+              <h3 className="text-sm sm:text-lg font-serif font-bold text-[#2D2D2D] line-clamp-1 mt-0.5">
                 {news.title}
               </h3>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#8C8279] hover:text-[#2D2D2D] hover:bg-[#E6E2DE] transition-colors shrink-0"
+            aria-label="Close notice"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-5 overflow-y-auto flex-1">
+        <div className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1 overscroll-contain">
           {news.imageUrl && (
             <div className="rounded-xl overflow-hidden border border-[#E6E2DE] bg-stone-100 aspect-video max-h-60">
-              <img src={news.imageUrl} alt={news.title} className="w-full h-full object-cover" />
+              <img src={news.imageUrl} alt={news.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
             </div>
           )}
 
@@ -110,14 +112,15 @@ export const NewsModal: React.FC<NewsModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-[#F1ECE7] px-6 py-4 border-t border-[#E6E2DE] flex items-center justify-between shrink-0">
-          <span className="text-[11px] text-[#6B635B]">
+        <div className="bg-[#F1ECE7] px-4 sm:px-6 py-3.5 sm:py-4 pb-safe border-t border-[#E6E2DE] flex items-center justify-between gap-3 shrink-0">
+          <span className="text-[11px] text-[#6B635B] truncate">
             Global Gospel Missions Initiative
           </span>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold shadow-xs"
+            className="min-h-[44px] px-5 py-2 rounded-xl bg-[#5A5A40] hover:bg-[#484833] text-white text-xs font-bold shadow-xs shrink-0"
           >
             {isTiv ? 'Cir' : 'Close'}
           </button>

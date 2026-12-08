@@ -1126,10 +1126,11 @@ export const AdminContentTabs: React.FC<AdminContentTabsProps> = ({
                 <select
                   value={editingNews?.category || 'General'}
                   onChange={(e) =>
-                    setEditingNews({ ...editingNews, category: e.target.value as any })
+                    setEditingNews({ ...editingNews, category: e.target.value as NewsItem['category'] })
                   }
-                  className="w-full min-h-[40px] bg-white border border-[#E6E2DE] rounded-xl px-3 py-2 text-[#2D2D2D]"
+                  className="w-full min-h-[44px] bg-white border border-[#E6E2DE] rounded-xl px-3 py-2 text-sm sm:text-xs text-[#2D2D2D]"
                 >
+                  <option value="Advert">Hero Advert / Spotlight</option>
                   <option value="Outreach">Outreach</option>
                   <option value="Conference">Conference</option>
                   <option value="General">General News</option>
@@ -1137,18 +1138,44 @@ export const AdminContentTabs: React.FC<AdminContentTabsProps> = ({
                 </select>
               </div>
 
-              <label className="flex items-center gap-2 cursor-pointer sm:pt-5 min-h-[40px]">
+              <label className="flex items-center gap-2 cursor-pointer sm:pt-5 min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={editingNews?.isTicker || false}
                   onChange={(e) => setEditingNews({ ...editingNews, isTicker: e.target.checked })}
-                  className="w-4 h-4 accent-[#5A5A40]"
+                  className="w-4 h-4 accent-[#5A5A40] shrink-0"
                 />
                 <span className="font-bold text-[#2D2D2D]">
                   Display on Top Announcement Ticker
                 </span>
               </label>
             </div>
+
+            {(editingNews?.category === 'Advert' || editingNews?.category === 'Conference') && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-[#F8F5F2] border border-[#E6E2DE]">
+                <input
+                  type="text"
+                  placeholder="Event Theme (e.g. Arise & Shine)"
+                  value={editingNews?.theme || ''}
+                  onChange={(e) => setEditingNews({ ...editingNews, theme: e.target.value })}
+                  className="min-h-[44px] bg-white border border-[#E6E2DE] rounded-xl px-3 py-2 text-sm sm:text-xs text-[#2D2D2D]"
+                />
+                <input
+                  type="text"
+                  placeholder="Event Date(s)"
+                  value={editingNews?.eventDate || ''}
+                  onChange={(e) => setEditingNews({ ...editingNews, eventDate: e.target.value })}
+                  className="min-h-[44px] bg-white border border-[#E6E2DE] rounded-xl px-3 py-2 text-sm sm:text-xs text-[#2D2D2D]"
+                />
+                <input
+                  type="text"
+                  placeholder="Venue / Location"
+                  value={editingNews?.venue || ''}
+                  onChange={(e) => setEditingNews({ ...editingNews, venue: e.target.value })}
+                  className="min-h-[44px] bg-white border border-[#E6E2DE] rounded-xl px-3 py-2 text-sm sm:text-xs text-[#2D2D2D]"
+                />
+              </div>
+            )}
 
             <textarea
               rows={2}
