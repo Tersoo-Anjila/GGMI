@@ -302,20 +302,20 @@
   "testimonials": [
     {
       "id": "test-1",
-      "name": "Evang. Samuel Aondohemba",
-      "roleLocation": "Missionary Coordinator, Vandeikya Zone",
+      "name": "Tor Ikpa",
+      "roleLocation": "International Coordinator GGMI",
       "type": "text",
       "content": "Serving with GGMI has opened my eyes to the urgent harvest in rural villages. Seeing entire families give their lives to Jesus after receiving medical care and hearing the word in Tiv is the greatest joy of my ministry.",
-      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      "imageUrl": "/assets/aistudio/FB_IMG_1796223247231_433db60d.jpg",
       "featured": true
     },
     {
       "id": "test-2",
-      "name": "Mrs. Mercy Akpa",
-      "roleLocation": "Beneficiary, Rural Medical Outreach",
+      "name": "Mrs Mkav Akaa",
+      "roleLocation": "Secretary GGMI",
       "type": "photo",
       "content": "I had no money for surgery for my hernia. GGMI doctors treated me completely free and gave me a Tiv Bible. Today I am healthy, saved, and serving in my local church!",
-      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+      "imageUrl": "/assets/aistudio/FB_IMG_1796224001942_0f6eb455.jpg",
       "featured": true
     },
     {

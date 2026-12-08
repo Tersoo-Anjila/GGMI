@@ -79,7 +79,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
                 {/* Photo / Video Thumbnail */}
                 {t.imageUrl && (
                   <div className="h-44 rounded-xl overflow-hidden relative mb-2 border border-[#E6E2DE]">
-                    <img src={t.imageUrl} alt={t.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <img src={t.imageUrl} alt={t.name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
                   </div>
                 )}
 

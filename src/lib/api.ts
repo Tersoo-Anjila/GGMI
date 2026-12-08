@@ -1,4 +1,4 @@
-import { AppStateData, Member, ConferenceRegistration, Devotional, GospelMaterial, OutreachReport, NewsItem, EventItem, FAQItem, DonationRecord, AdminUser, ContactMessage, GalleryPhoto, LeaderProfile } from "../types";
+import { AppStateData, Member, ConferenceRegistration, Devotional, GospelMaterial, OutreachReport, NewsItem, EventItem, FAQItem, DonationRecord, AdminUser, ContactMessage, GalleryPhoto, LeaderProfile, Testimonial } from "../types";
 
 export async function fetchAppState(): Promise<AppStateData> {
   try {
@@ -20,6 +20,15 @@ export async function submitContactMessage(msg: { name: string; email: string; p
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Failed to submit message");
   return data.message;
+}
+
+export async function markMessageRead(id: string): Promise<boolean> {
+  const res = await fetch("/api/admin/messages/read", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id })
+  });
+  return res.ok;
 }
 
 export async function replyContactMessage(id: string, replyNotes: string): Promise<boolean> {
@@ -241,3 +250,20 @@ export async function deleteLeader(id: string): Promise<boolean> {
   const res = await fetch(`/api/leaders/${id}`, { method: "DELETE" });
   return res.ok;
 }
+
+export async function saveTestimonial(item: Partial<Testimonial>): Promise<Testimonial> {
+  const res = await fetch("/api/testimonials", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(item)
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Failed to save testimonial");
+  return data.testimonial;
+}
+
+export async function deleteTestimonial(id: string): Promise<boolean> {
+  const res = await fetch(`/api/testimonials/${id}`, { method: "DELETE" });
+  return res.ok;
+}
+
